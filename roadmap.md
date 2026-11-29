@@ -1,4 +1,5 @@
 # BACH Multi Services
+- [x] Tambahkan pengeditan teks pembuka dan bagian utama website melalui dashboard admin — perubahan judul diuji tampil di beranda lalu dikembalikan
 - [x] Perbaiki konfigurasi SSR dan autentikasi Netlify tanpa mengubah desain atau data
 - [x] Verifikasi halaman pelanggan, pengujian otomatis, dan hasil pemeriksaan build
 - [x] Verifikasi penerapan langsung dan tautan autentikasi Netlify — https://bach-project.netlify.app/ sudah publik; /, /auth, /harga, /layanan, /portofolio, /tentang, /kontak, /admin semua HTTP 200 tanpa pesan "Penyimpanan belum tersedia"
@@ -7,6 +8,6 @@
 - [x] Database layanan, harga, kontak, portofolio, testimoni
 - [x] Login dan dashboard admin tanpa profil tambahan
 - [x] Uji navigasi, WhatsApp, aturan harga, dan tampilan HP
-- [ ] Uji penyimpanan dashboard setelah login — menunggu pemilik masuk; akun uji tidak diizinkan
+- [x] Uji penyimpanan dashboard sebagai pemilik — teks pembuka berhasil diubah, tampil di beranda, dan dikembalikan
 - [x] Siapkan hak admin otomatis setelah email pemilik dikonfirmasi
-- [ ] Aktivasi akun admin — pemilik perlu mendaftar dan mengonfirmasi email
+- [x] Aktivasi akun admin — akun pemilik berhasil masuk dan memiliki hak admin

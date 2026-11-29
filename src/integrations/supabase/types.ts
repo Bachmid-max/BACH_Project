@@ -76,6 +76,7 @@ export type Database = {
           about: string
           address: string
           business_name: string
+          copy: Json
           id: number
           tagline: string
           whatsapp: string
@@ -84,6 +85,7 @@ export type Database = {
           about: string
           address: string
           business_name?: string
+          copy?: Json
           id?: number
           tagline: string
           whatsapp: string
@@ -92,6 +94,7 @@ export type Database = {
           about?: string
           address?: string
           business_name?: string
+          copy?: Json
           id?: number
           tagline?: string
           whatsapp?: string
