@@ -1,7 +1,8 @@
 # BACH Multi Services
 - [x] Perbaiki konfigurasi SSR dan autentikasi Netlify tanpa mengubah desain atau data
 - [x] Verifikasi halaman pelanggan, pengujian otomatis, dan hasil pemeriksaan build
-- [ ] Verifikasi penerapan langsung dan tautan autentikasi Netlify — menunggu alamat Netlify dari pemilik
+- [ ] Verifikasi penerapan langsung dan tautan autentikasi Netlify — https://bach-project.netlify.app/ mengembalikan HTTP 401 pada /, /auth, dan /harga; akses Netlify perlu tersedia sebelum aplikasi dapat diperiksa
+- [ ] Izinkan tautan login Netlify — pemilik perlu menambahkan https://bach-project.netlify.app/** di Lovable Cloud → Users → Auth settings → Advanced → Redirect URLs; daftar saat ini belum memuat Netlify dan tidak dapat diubah melalui alat agen
 - [x] Halaman pelanggan dan desain premium
 - [x] Database layanan, harga, kontak, portofolio, testimoni
 - [x] Login dan dashboard admin tanpa profil tambahan
