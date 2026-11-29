@@ -1,23 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { ArrowRight, ArrowUpRight, MessageCircle, ShieldCheck, CheckCircle2, Zap, Handshake, Headphones } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Site, ServiceCard, serviceIcons, ContactBand } from '@/components/bach/site';
+import { contentOptions } from '@/lib/content.functions';
+import { pageHead, whatsappLink } from '@/lib/business';
+import heroImage from '@/assets/tech-workspace.jpg';
+export const Route=createFileRoute('/')({head:()=>pageHead('BACH Multi Services','Jasa laptop, HP, Excel, pendampingan skripsi, dan website di Kahena. Konsultasikan kebutuhan Anda bersama BACH Multi Services.'),loader:({context})=>context.queryClient.ensureQueryData(contentOptions),component:Home});
+function Home(){const {data}=useSuspenseQuery(contentOptions);return <Site><section className="hero"><img className="hero-image" src={heroImage} width={1536} height={1024} alt="Laptop, smartphone, dan peralatan servis teknologi" fetchPriority="high"/><div className="container hero-content"><div className="hero-badge"><span className="status-dot"/>PARTNER TEKNOLOGI & DIGITAL ANDA</div><h1>BACH Multi Services<span>.</span><br/>Solusi untuk setiap<br/><span>kebutuhan digital.</span></h1><p>Dari perbaikan perangkat hingga pengembangan website.<br/>Layanan profesional, pengerjaan teliti, dan solusi yang<br/>tepat — semuanya di satu tempat.</p><div className="hero-actions"><Button asChild size="lg"><Link to="/layanan">Jelajahi Layanan<ArrowUpRight/></Link></Button><Button asChild variant="outline" size="lg"><a href={whatsappLink(data.settings.whatsapp)} target="_blank" rel="noopener noreferrer"><MessageCircle/>Konsultasi Gratis</a></Button></div><div className="hero-trust"><span><ShieldCheck/>Pengerjaan Profesional</span><span><CheckCircle2/>Harga Transparan</span><span><Zap/>Respons Cepat</span></div></div><div className="hero-index">01 <i/> BACH MULTI SERVICES</div></section><div className="expertise-strip"><div className="container">{data.services.map(s=>{const Icon=serviceIcons[s.icon as keyof typeof serviceIcons]??serviceIcons.laptop;return <span key={s.id}><Icon/>{s.name}</span>})}</div></div><section className="section container"><div className="section-header"><div><span className="eyebrow">LAYANAN KAMI</span><h2>Satu tempat. Banyak solusi.</h2><p>Layanan yang dirancang untuk mempermudah pekerjaan dan kebutuhan Anda.</p></div><Link to="/layanan">Lihat Semua Layanan<ArrowRight size={15}/></Link></div><div className="service-grid">{data.services.map(s=><ServiceCard key={s.id} service={s}/>)}</div></section><section className="section benefits"><div className="container"><span className="eyebrow">KENAPA BACH?</span><h2>Teknologi lebih mudah.<br/>Anda lebih tenang.</h2><div className="benefit-grid"><div><ShieldCheck/><h3>Teliti dalam setiap detail</h3><p>Setiap kebutuhan ditangani dengan cermat, dari diagnosis awal hingga hasil akhir.</p></div><div><Handshake/><h3>Jelas sejak awal</h3><p>Lingkup pekerjaan dan biaya dibicarakan bersama sebelum pengerjaan dimulai.</p></div><div><Headphones/><h3>Komunikasi yang mudah</h3><p>Konsultasikan kebutuhan dan perkembangan pekerjaan langsung melalui WhatsApp.</p></div></div></div></section>{data.testimonials.length>0&&<section className="section container"><span className="eyebrow">CERITA PELANGGAN</span><h2>Kepercayaan yang berarti.</h2><div className="portfolio-grid">{data.testimonials.map(t=><article className="service-card" key={t.id}><p>“{t.quote}”</p><h3>{t.name}</h3><span className="text-muted-foreground">{t.detail}</span></article>)}</div></section>}<ContactBand/></Site>}

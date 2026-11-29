@@ -1,0 +1,8 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { supabase } from '@/integrations/supabase/client';
+import { Button } from '@/components/ui/button';
+import { Brand } from '@/components/bach/site';
+import { pageHead } from '@/lib/business';
+export const Route=createFileRoute('/reset-password')({head:()=>pageHead('Reset Kata Sandi','Atur ulang kata sandi akun BACH Multi Services.'),component:Reset});
+function Reset(){const [valid,setValid]=useState(false);const [note,setNote]=useState('');const [busy,setBusy]=useState(false);useEffect(()=>{setValid(new URLSearchParams(window.location.hash.slice(1)).get('type')==='recovery');},[]);return <div className="auth-page"><div className="auth-panel"><Brand/><h1>Kata sandi baru</h1>{valid?<form className="form-stack" onSubmit={async e=>{e.preventDefault();const form=new FormData(e.currentTarget);const password=String(form.get('password'));if(password!==form.get('confirm')){setNote('Kata sandi tidak cocok.');return;}setBusy(true);const {error}=await supabase.auth.updateUser({password});setBusy(false);setNote(error?error.message:'Kata sandi berhasil diubah. Anda dapat kembali masuk.');}}><label>Kata sandi baru<input className="field" type="password" name="password" required minLength={8}/></label><label>Ulangi kata sandi<input className="field" type="password" name="confirm" required minLength={8}/></label><Button disabled={busy}>Simpan Kata Sandi</Button></form>:<p>Gunakan tautan reset dari email Anda. Jika kedaluwarsa, minta tautan baru melalui halaman login.</p>}<p className="auth-note" role="status">{note}</p><Link to="/auth">Kembali ke Login</Link></div></div>}

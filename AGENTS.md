@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Public content uses a shared query backed by a server publishable client; periodic refresh keeps customer content current without browser persistence.
+- Admin mutations use authenticated server functions plus role checks and database RLS; verified owner roles are assigned by an auth lifecycle trigger.
+- Keep page bodies in public leaf routes and management under the client-only authenticated layout to avoid SSR session redirect loops.

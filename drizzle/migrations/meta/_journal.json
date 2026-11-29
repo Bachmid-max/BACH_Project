@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795930148497,
+      "tag": "0000_bach_business",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795930174923,
+      "tag": "0001_owner_admin_access",
+      "breakpoints": true
+    }
+  ]
+}
