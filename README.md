@@ -22,3 +22,22 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Netlify
+
+`netlify.toml` builds with the existing Nitro Netlify adapter, publishes `dist`,
+and deploys the generated SSR function from `.netlify/functions-internal`.
+Do not add a redirect to `index.html`: public pages and admin operations require
+the server function.
+
+Public connection settings (`VITE_SUPABASE_URL` and
+`VITE_SUPABASE_PUBLISHABLE_KEY`) are compiled from the existing environment at
+build time. SSR and authenticated functions fall back to those public settings
+when Netlify has no runtime `SUPABASE_URL` / `SUPABASE_PUBLISHABLE_KEY`.
+Explicit runtime settings still take priority. Never put a privileged key in a
+`VITE_` variable. The existing hosted database, content, RLS, and owner role are
+preserved; no in-memory or browser-only substitute is used for durable storage.
+
+For a new Netlify domain, its public `/auth` and `/reset-password` URLs must be
+allowed in the existing auth service's redirect configuration. This is required
+for confirmation, recovery, and social sign-in; it does not affect public SSR.

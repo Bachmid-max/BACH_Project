@@ -33,3 +33,5 @@ use the editor.
 - Public content uses a shared query backed by a server publishable client; periodic refresh keeps customer content current without browser persistence.
 - Admin mutations use authenticated server functions plus role checks and database RLS; verified owner roles are assigned by an auth lifecycle trigger.
 - Keep page bodies in public leaf routes and management under the client-only authenticated layout to avoid SSR session redirect loops.
+- Resolve missing server connection settings from build-time public settings before SSR and auth middleware; Netlify functions do not inherit Vite environment variables, and privileged keys must never be used as public configuration.
+- Use the existing Nitro integration with the Netlify preset in Netlify CI; preserve the Lovable target and avoid SPA redirects that bypass SSR and server functions.

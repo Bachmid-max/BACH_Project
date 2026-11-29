@@ -4,8 +4,8 @@ import { queryOptions } from '@tanstack/react-query';
 import type { Database } from '@/integrations/supabase/types';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 export const getContent = createServerFn({method:'GET'}).handler(async () => {
- const url=process.env['SUPABASE_URL']; const key=process.env['SUPABASE_PUBLISHABLE_KEY'];
- if(!url || !key) throw new Error('Penyimpanan belum tersedia.');
+ const { configureBackendEnvironment } = await import('./backend-environment.server');
+ const { url, key } = configureBackendEnvironment();
  const db=createClient<Database>(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>{const headers=new Headers(init?.headers); if(key.startsWith('sb_') && headers.get('Authorization')===`Bearer ${key}`) headers.delete('Authorization'); headers.set('apikey',key); return fetch(input,{...init,headers});}}});
  const [services,settings,portfolio,testimonials]=await Promise.all([db.from('services').select('*').order('position'),db.from('site_settings').select('*').single(),db.from('portfolio').select('*').order('position'),db.from('testimonials').select('*').order('position')]);
  for(const result of [services,settings,portfolio,testimonials]) if(result.error) throw new Error('Konten gagal dimuat. Silakan coba kembali.');

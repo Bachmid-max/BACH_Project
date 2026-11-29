@@ -1,4 +1,7 @@
 # BACH Multi Services
+- [x] Perbaiki konfigurasi SSR dan autentikasi Netlify tanpa mengubah desain atau data
+- [x] Verifikasi halaman pelanggan, pengujian otomatis, dan hasil pemeriksaan build
+- [ ] Verifikasi penerapan langsung dan tautan autentikasi Netlify — menunggu alamat Netlify dari pemilik
 - [x] Halaman pelanggan dan desain premium
 - [x] Database layanan, harga, kontak, portofolio, testimoni
 - [x] Login dan dashboard admin tanpa profil tambahan
