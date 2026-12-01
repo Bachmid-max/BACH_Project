@@ -23,6 +23,7 @@ export type Database = {
           position: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           description?: string
@@ -46,27 +47,34 @@ export type Database = {
           description: string
           icon: string
           id: string
+          items: NonNullable<Json>
           name: string
           position: number
           price: number
+          slug: string
           tasks: string[]
         }
+        ComputedFields: never
         Insert: {
           description?: string
           icon?: string
           id?: string
+          items?: NonNullable<Json>
           name: string
           position?: number
           price?: number
+          slug?: string
           tasks?: string[]
         }
         Update: {
           description?: string
           icon?: string
           id?: string
+          items?: NonNullable<Json>
           name?: string
           position?: number
           price?: number
+          slug?: string
           tasks?: string[]
         }
         Relationships: []
@@ -76,16 +84,17 @@ export type Database = {
           about: string
           address: string
           business_name: string
-          copy: Json
+          copy: NonNullable<Json>
           id: number
           tagline: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           about: string
           address: string
           business_name?: string
-          copy?: Json
+          copy?: NonNullable<Json>
           id?: number
           tagline: string
           whatsapp: string
@@ -94,7 +103,7 @@ export type Database = {
           about?: string
           address?: string
           business_name?: string
-          copy?: Json
+          copy?: NonNullable<Json>
           id?: number
           tagline?: string
           whatsapp?: string
@@ -109,6 +118,7 @@ export type Database = {
           position: number
           quote: string
         }
+        ComputedFields: never
         Insert: {
           detail?: string
           id?: string
@@ -131,6 +141,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]

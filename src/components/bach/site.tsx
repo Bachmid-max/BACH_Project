@@ -5,7 +5,9 @@ import { ArrowUpRight, Menu, X, MessageCircle, MapPin, Laptop, Smartphone, Chart
 import { Button } from '@/components/ui/button';
 import { contentOptions } from '@/lib/content.functions';
 import { rupiah, whatsappLink } from '@/lib/business';
+import type { ServiceItem } from '@/lib/business';
 import type { Database } from '@/integrations/supabase/types';
+import logo from '@/assets/bach_logo.png.asset.json';
 
 export const navItems = [
  { label: 'Beranda', to: '/' },
@@ -17,7 +19,7 @@ export const navItems = [
 ] as const;
 
 export function Brand() {
- return <span className="brand"><span className="brand-symbol">B<span>.</span></span><span><strong>BACH<span className="text-primary">.</span></strong><small>MULTI SERVICES</small></span></span>;
+ return <span className="brand brand-logo"><img src={logo.url} alt="BACH Multi Services" width={520} height={182} /></span>;
 }
 
 export function Site({ children }: { children: ReactNode }) {
@@ -47,17 +49,18 @@ export function Site({ children }: { children: ReactNode }) {
 }
 
 export const serviceIcons = { laptop: Laptop, phone: Smartphone, excel: ChartNoAxesCombined, academic: GraduationCap, web: CodeXml };
-type Service = Database['public']['Tables']['services']['Row'];
+type Service = Omit<Database['public']['Tables']['services']['Row'], 'items'> & { items: ServiceItem[] };
 
 export function ServiceCard({ service, full = false }: { service: Service; full?: boolean }) {
  const { data } = useSuspenseQuery(contentOptions);
  const Icon = serviceIcons[service.icon as keyof typeof serviceIcons] ?? Laptop;
  return <article className={`service-card service-${service.icon}`}>
-  <div className="service-card-top"><span className="service-icon"><Icon /></span><ArrowUpRight size={18} className="text-muted-foreground" /></div>
-  <h3>{service.name}</h3>
+  <div className="service-card-top"><span className="service-icon"><Icon /></span><Link to="/layanan/$slug" params={{ slug: service.slug }} aria-label={`Rincian ${service.name}`} className="service-card-arrow"><ArrowUpRight size={18} className="text-muted-foreground" /></Link></div>
+  <h3><Link to="/layanan/$slug" params={{ slug: service.slug }} className="service-card-link">{service.name}</Link></h3>
   <p>{service.description}</p>
   {full && <ul>{service.tasks.map(task => <li key={task}><Check size={15} />{task}</li>)}</ul>}
   <div className="service-price"><span>{data.settings.copy.service_price_label}</span><strong>{rupiah(service.price)}</strong></div>
+  <Button asChild variant="ghost" className="w-full service-detail-btn"><Link to="/layanan/$slug" params={{ slug: service.slug }}>Lihat rincian & harga<ArrowRight /></Link></Button>
   <Button asChild variant="outline" className="w-full"><a href={whatsappLink(data.settings.whatsapp, service.name)} target="_blank" rel="noopener noreferrer">{data.settings.copy.service_consultation_button}<ArrowRight /></a></Button>
  </article>;
 }

@@ -35,3 +35,4 @@ use the editor.
 - Keep page bodies in public leaf routes and management under the client-only authenticated layout to avoid SSR session redirect loops.
 - Resolve missing server connection settings from build-time public settings before SSR and auth middleware; Netlify functions do not inherit Vite environment variables, and privileged keys must never be used as public configuration.
 - Use the existing Nitro integration with the Netlify preset in Netlify CI; preserve the Lovable target and avoid SPA redirects that bypass SSR and server functions.
+- Service detail pages live at /layanan/$slug (src/routes/layanan_.$slug.tsx) and read services.slug + services.items (jsonb list of name/description/price_min/price_max, null prices render "Hubungi Kami"); why: admin edits sub-services and price ranges without code changes.

@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Brand } from '@/components/bach/site';
 import { contentOptions, adminAccess } from '@/lib/content.functions';
 import { saveAdminContent } from '@/lib/admin.functions';
-import { pageHead, rupiah } from '@/lib/business';
+import { pageHead, rupiah, type ServiceItem } from '@/lib/business';
 
 const accessOptions = queryOptions({ queryKey: ['admin-access'], queryFn: () => adminAccess() });
 export const Route = createFileRoute('/_authenticated/admin')({
@@ -29,7 +29,7 @@ const tabs = [
 type Field = { key: string; label: string; type?: 'textarea' | 'number' | 'select'; options?: string[]; section?: string };
 const fields: Record<Tab, Field[]> = {
  services: [
-  { key: 'name', label: 'Nama layanan' }, { key: 'description', label: 'Deskripsi', type: 'textarea' }, { key: 'price', label: 'Harga (Rupiah)', type: 'number' }, { key: 'tasks', label: 'Daftar pekerjaan (satu per baris)', type: 'textarea' }, { key: 'icon', label: 'Ikon', type: 'select', options: ['laptop', 'phone', 'excel', 'academic', 'web'] }, { key: 'position', label: 'Urutan', type: 'number' },
+  { key: 'name', label: 'Nama layanan' }, { key: 'slug', label: 'Alamat halaman rincian (huruf kecil & tanda hubung, mis. service-hp)' }, { key: 'description', label: 'Deskripsi', type: 'textarea' }, { key: 'price', label: 'Harga (Rupiah)', type: 'number' }, { key: 'tasks', label: 'Daftar pekerjaan (satu per baris)', type: 'textarea' }, { key: 'icon', label: 'Ikon', type: 'select', options: ['laptop', 'phone', 'excel', 'academic', 'web'] }, { key: 'position', label: 'Urutan', type: 'number' },
  ],
  portfolio: [
   { key: 'title', label: 'Judul proyek' }, { key: 'category', label: 'Kategori' }, { key: 'description', label: 'Deskripsi', type: 'textarea' }, { key: 'image_url', label: 'URL foto (https, opsional)' }, { key: 'position', label: 'Urutan', type: 'number' },
@@ -136,6 +136,7 @@ function Admin() {
       event.preventDefault();
       const form = new FormData(event.currentTarget);
       const values: Record<string, unknown> = {};
+      if (tab === 'services') values['items'] = JSON.parse(String(form.get('items') ?? '[]'));
       for (const field of fields[tab]) values[field.key] = field.key === 'tasks' ? String(form.get(field.key)).split('\n').map(task => task.trim()).filter(Boolean) : String(form.get(field.key) ?? '');
       setBusy(true);
       try {
@@ -158,10 +159,32 @@ function Admin() {
         <label>{field.label}{field.type === 'textarea' ? <textarea className="field" name={field.key} defaultValue={defaultValue} required={required} /> : field.type === 'select' ? <select className="field" name={field.key} defaultValue={defaultValue}>{field.options?.map(option => <option key={option}>{option}</option>)}</select> : <input className="field" name={field.key} type={field.type ?? 'text'} defaultValue={defaultValue} required={required} min={field.key === 'price' ? 0 : undefined} step={field.type === 'number' ? 1 : undefined} />}</label>
        </Fragment>;
       })}
+      {tab === 'services' && <ItemsEditor initial={Array.isArray(editing?.['items']) ? editing['items'] as ServiceItem[] : []} />}
       <Button disabled={busy} type="submit"><Save />{busy ? 'Menyimpan…' : 'Simpan Perubahan'}</Button>
      </form>}
     </div>
    </>}
   </main>
  </>;
+}
+
+
+type Row = { name: string; description: string; price_min: string; price_max: string };
+function ItemsEditor({ initial }: { initial: ServiceItem[] }) {
+ const [rows, setRows] = useState<Row[]>(initial.map(i => ({ name: i.name, description: i.description, price_min: i.price_min === null ? '' : String(i.price_min), price_max: i.price_max === null ? '' : String(i.price_max) })));
+ const update = (index: number, key: keyof Row, value: string) => setRows(rows.map((row, i) => i === index ? { ...row, [key]: value } : row));
+ const serialized = JSON.stringify(rows.filter(r => r.name.trim()).map(r => ({ name: r.name.trim(), description: r.description.trim(), price_min: r.price_min === '' ? null : Number(r.price_min), price_max: r.price_max === '' ? null : Number(r.price_max) })));
+ return <div className="items-editor">
+  <h3 className="admin-form-section">Daftar layanan rinci & rentang harga</h3>
+  <p className="text-muted-foreground text-xs">Kosongkan kedua harga agar tampil "Hubungi Kami".</p>
+  <input type="hidden" name="items" value={serialized} />
+  {rows.map((row, index) => <div className="items-editor-row" key={index}>
+   <label className="wide">Nama layanan rinci<input className="field" value={row.name} onChange={e => update(index, 'name', e.target.value)} /></label>
+   <label className="wide">Deskripsi singkat (opsional)<input className="field" value={row.description} onChange={e => update(index, 'description', e.target.value)} /></label>
+   <label>Harga mulai (Rp)<input className="field" type="number" min={0} step={1} value={row.price_min} onChange={e => update(index, 'price_min', e.target.value)} /></label>
+   <label>Harga sampai (Rp)<input className="field" type="number" min={0} step={1} value={row.price_max} onChange={e => update(index, 'price_max', e.target.value)} /></label>
+   <Button type="button" variant="ghost" size="sm" className="wide" onClick={() => setRows(rows.filter((_, i) => i !== index))}><Trash2 />Hapus baris</Button>
+  </div>)}
+  <Button type="button" variant="outline" onClick={() => setRows([...rows, { name: '', description: '', price_min: '', price_max: '' }])}><Plus />Tambah layanan rinci</Button>
+ </div>;
 }

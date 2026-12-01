@@ -8,3 +8,10 @@ describe('Business rules',()=>{
  it('accepts a custom opening headline from the admin',()=>{expect(siteCopySchema.shape.hero_title.parse('Solusi Digital Andalan')).toBe('Solusi Digital Andalan');});
  it('rejects an empty opening headline',()=>{expect(siteCopySchema.shape.hero_title.safeParse('   ').success).toBe(false);});
 });
+
+import { priceRange as pr, serviceItemSchema as sis } from '@/lib/business';
+describe('rentang harga layanan rinci', () => {
+ it('tanpa harga tampil Hubungi Kami', () => expect(pr({ price_min: null, price_max: null })).toBe('Hubungi Kami'));
+ it('rentang lengkap', () => expect(pr({ price_min: 150000, price_max: 300000 }).replace(/\s/g, ' ')).toBe('Mulai dari Rp 150.000 – Rp 300.000'));
+ it('menolak harga sampai lebih kecil', () => expect(sis.safeParse({ name: 'LCD', price_min: 200, price_max: 100 }).success).toBe(false));
+});

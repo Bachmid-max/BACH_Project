@@ -60,3 +60,18 @@ export const siteCopySchema = z.object({
 });
 export type SiteCopy = z.infer<typeof siteCopySchema>;
 export const pageHead = (title: string, description: string) => ({ meta: [{title: `${title} | BACH Multi Services`}, {name:'description',content:description},{property:'og:title',content:`${title} | BACH Multi Services`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}] });
+export const serviceItemSchema = z.object({
+ name: z.string().trim().min(1).max(200),
+ description: z.string().trim().max(500).default(''),
+ price_min: priceSchema.nullable().default(null),
+ price_max: priceSchema.nullable().default(null),
+}).refine(item => item.price_min === null || item.price_max === null || item.price_max >= item.price_min, 'Harga sampai tidak boleh lebih kecil dari harga mulai');
+export const serviceItemsSchema = z.array(serviceItemSchema).max(50);
+export type ServiceItem = z.infer<typeof serviceItemSchema>;
+export const slugSchema = z.string().trim().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Alamat halaman hanya huruf kecil, angka, dan tanda hubung').max(80);
+export function priceRange(item: Pick<ServiceItem, 'price_min' | 'price_max'>) {
+ const { price_min: min, price_max: max } = item;
+ if (min === null && max === null) return 'Hubungi Kami';
+ if (min !== null && max !== null) return min === max ? rupiah(min) : `Mulai dari ${rupiah(min)} – ${rupiah(max)}`;
+ return min !== null ? `Mulai dari ${rupiah(min)}` : `Hingga ${rupiah(max as number)}`;
+}
