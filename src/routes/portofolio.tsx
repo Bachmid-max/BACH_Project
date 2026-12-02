@@ -6,6 +6,7 @@ import { contentOptions } from '@/lib/content.functions';
 import { pageHead } from '@/lib/business';
 
 export const Route = createFileRoute('/portofolio')({
+ staticData: { sitemap: true },
  head: () => pageHead('Portofolio', 'Pekerjaan dan solusi yang kami hadirkan.'),
  loader: ({ context }) => context.queryClient.ensureQueryData(contentOptions),
  component: Page,

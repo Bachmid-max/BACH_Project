@@ -6,6 +6,7 @@ import { contentOptions } from '@/lib/content.functions';
 import { pageHead } from '@/lib/business';
 
 export const Route = createFileRoute('/harga')({
+ staticData: { sitemap: true },
  head: () => pageHead('Harga', 'Biaya yang transparan, solusi yang tepat.'),
  loader: ({ context }) => context.queryClient.ensureQueryData(contentOptions),
  component: Page,

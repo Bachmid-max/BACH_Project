@@ -8,7 +8,8 @@ import { pageHead } from '@/lib/business';
 import { isOwnerAccount, isOwnerEmail } from '@/lib/owner-access';
 
 export const Route = createFileRoute('/auth')({
- head: () => pageHead('Login Admin', 'Akses aman pengelolaan BACH Multi Services.'),
+ staticData: { sitemap: false },
+ head: () => ({ meta: [...pageHead('Login Admin', 'Akses aman pengelolaan BACH Multi Services.').meta, { name: 'robots', content: 'noindex' }] }),
  component: Auth,
 });
 

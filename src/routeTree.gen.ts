@@ -17,6 +17,7 @@ import { Route as KontakRouteImport } from './routes/kontak'
 import { Route as LayananRouteImport } from './routes/layanan'
 import { Route as PortofolioRouteImport } from './routes/portofolio'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TentangRouteImport } from './routes/tentang'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as LayananSlugRouteImport } from './routes/layanan_.$slug'
@@ -60,6 +61,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TentangRoute = TentangRouteImport.update({
   id: '/tentang',
   path: '/tentang',
@@ -84,6 +90,7 @@ export interface FileRoutesByFullPath {
   '/layanan': typeof LayananRoute
   '/portofolio': typeof PortofolioRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tentang': typeof TentangRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/layanan/$slug': typeof LayananSlugRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByTo {
   '/layanan': typeof LayananRoute
   '/portofolio': typeof PortofolioRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tentang': typeof TentangRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/layanan/$slug': typeof LayananSlugRoute
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/layanan': typeof LayananRoute
   '/portofolio': typeof PortofolioRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tentang': typeof TentangRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/layanan_/$slug': typeof LayananSlugRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/layanan'
     | '/portofolio'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/tentang'
     | '/admin'
     | '/layanan/$slug'
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
     | '/layanan'
     | '/portofolio'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/tentang'
     | '/admin'
     | '/layanan/$slug'
@@ -149,6 +160,7 @@ export interface FileRouteTypes {
     | '/layanan'
     | '/portofolio'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/tentang'
     | '/_authenticated/admin'
     | '/layanan_/$slug'
@@ -163,6 +175,7 @@ export interface RootRouteChildren {
   LayananRoute: typeof LayananRoute
   PortofolioRoute: typeof PortofolioRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TentangRoute: typeof TentangRoute
   LayananSlugRoute: typeof LayananSlugRoute
 }
@@ -225,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tentang': {
       id: '/tentang'
       path: '/tentang'
@@ -269,6 +289,7 @@ const rootRouteChildren: RootRouteChildren = {
   LayananRoute: LayananRoute,
   PortofolioRoute: PortofolioRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TentangRoute: TentangRoute,
   LayananSlugRoute: LayananSlugRoute,
 }

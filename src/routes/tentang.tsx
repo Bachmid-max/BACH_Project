@@ -6,6 +6,7 @@ import { contentOptions } from '@/lib/content.functions';
 import { pageHead } from '@/lib/business';
 
 export const Route = createFileRoute('/tentang')({
+ staticData: { sitemap: true },
  head: () => pageHead('Tentang Kami', 'Partner untuk kebutuhan teknologi dan digital Anda.'),
  loader: ({ context }) => context.queryClient.ensureQueryData(contentOptions),
  component: Page,

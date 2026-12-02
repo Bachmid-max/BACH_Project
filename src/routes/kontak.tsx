@@ -7,6 +7,7 @@ import { contentOptions } from '@/lib/content.functions';
 import { pageHead, whatsappLink } from '@/lib/business';
 
 export const Route = createFileRoute('/kontak')({
+ staticData: { sitemap: true },
  head: () => pageHead('Kontak', 'Hubungi BACH Multi Services di Kahena, STAIN, melalui WhatsApp untuk kebutuhan teknologi Anda.'),
  loader: ({ context }) => context.queryClient.ensureQueryData(contentOptions),
  component: Contact,

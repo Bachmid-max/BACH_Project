@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
+- Maintain the sitemap with required per-route staticData.sitemap decisions and a root XML server handler; derive static paths from the router and paginate public service slugs without privileged credentials or generated lastmod dates so it tracks available public pages.
 - Store category discounts separately from base prices and use shared pricing helpers for category and detail displays; this preserves original prices when discounts are removed.
 - Public content uses a shared query backed by a server publishable client; periodic refresh keeps customer content current without browser persistence.
 - Admin sign-in is email/password only with public signup disabled; check the existing owner account before admin navigation and in server functions, with database role checks pinned independently to the confirmed owner account so other accounts cannot gain admin access.

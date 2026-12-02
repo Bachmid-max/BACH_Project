@@ -8,6 +8,7 @@ import { pageHead, whatsappLink } from '@/lib/business';
 import heroImage from '@/assets/tech-workspace.jpg';
 
 export const Route = createFileRoute('/')({
+ staticData: { sitemap: true },
  head: () => pageHead('Beranda', 'Jasa laptop, HP, Excel, pendampingan skripsi, dan website di Kahena. Konsultasikan kebutuhan Anda bersama BACH Multi Services.'),
  loader: ({ context }) => context.queryClient.ensureQueryData(contentOptions),
  component: Home,

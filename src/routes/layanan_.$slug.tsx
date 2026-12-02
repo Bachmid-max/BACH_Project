@@ -7,6 +7,7 @@ import { contentOptions } from '@/lib/content.functions';
 import { pageHead, priceRange, discountedRange, whatsappLink } from '@/lib/business';
 
 export const Route = createFileRoute('/layanan_/$slug')({
+ staticData: { sitemap: true },
  loader: async ({ context, params }) => {
   const data = await context.queryClient.ensureQueryData(contentOptions);
   const service = data.services.find(s => s.slug === params.slug);

@@ -1,4 +1,6 @@
 # BACH Multi Services
+- [x] Tambahkan sitemap domain resmi: XML valid, 11 halaman publik termasuk rincian layanan, HTTP 200 tanpa login dalam pemeriksaan proyek; 6 tes lulus.
+- [ ] Verifikasi https://bachmultiservices.my.id/sitemap.xml setelah Netlify menerapkan perubahan — penerapan domain resmi berada di luar akses agen; sitemap belum tersedia pada situs yang sedang tayang.
 - [x] Tutup pendaftaran publik dan batasi login serta hak admin hanya untuk akun pemilik yang sudah ada — pendaftaran langsung ditolak, pengunjung dialihkan, akses serta penyimpanan pemilik diuji
 - [x] Tambahkan diskon persen per kategori layanan; penyimpanan admin, harga pelanggan, dan tampilan HP diuji dengan diskon 20% lalu dikembalikan
 - [x] Tambahkan pengeditan teks pembuka dan bagian utama website melalui dashboard admin — perubahan judul diuji tampil di beranda lalu dikembalikan
