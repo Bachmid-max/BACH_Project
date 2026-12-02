@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, Link, redirect, useNavigate } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { useSuspenseQuery, useQueryClient, queryOptions } from '@tanstack/react-query';
 import { Fragment, useState } from 'react';
@@ -14,7 +14,7 @@ import { pageHead, rupiah, type ServiceItem } from '@/lib/business';
 const accessOptions = queryOptions({ queryKey: ['admin-access'], queryFn: () => adminAccess() });
 export const Route = createFileRoute('/_authenticated/admin')({
  head: () => pageHead('Dashboard Admin', 'Pengelolaan layanan, harga, dan konten BACH Multi Services.'),
- loader: async ({ context }) => { await context.queryClient.ensureQueryData(accessOptions); await context.queryClient.ensureQueryData(contentOptions); },
+ loader: async ({ context }) => { const allowed = await context.queryClient.fetchQuery(accessOptions); if (!allowed) throw redirect({ to: '/auth' }); await context.queryClient.ensureQueryData(contentOptions); },
  component: Admin,
 });
 

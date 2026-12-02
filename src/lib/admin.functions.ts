@@ -2,9 +2,11 @@ import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { priceSchema, discountSchema, siteCopySchema, serviceItemsSchema, slugSchema } from '@/lib/business';
+import { isOwnerAccount } from '@/lib/owner-access';
 const input=z.object({table:z.enum(['services','portfolio','testimonials','site_settings','site_copy']),action:z.enum(['save','delete']),id:z.string().optional(),values:z.record(z.string(),z.unknown()).default({})});
 const text=z.string().trim().min(1).max(5000);const short=z.string().trim().min(1).max(200);
 export const saveAdminContent=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(input).handler(async({data,context})=>{
+ const {data:account,error:accountError}=await context.supabase.auth.getUser();if(accountError||!isOwnerAccount(account.user)) throw new Error('Anda tidak memiliki hak admin.');
  const {data:allowed,error:roleError}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});if(roleError||!allowed) throw new Error('Anda tidak memiliki hak admin.');
  const db=context.supabase;let result;
  if(data.action==='delete'){if(data.table==='site_settings'||data.table==='site_copy')throw new Error('Informasi website tidak dapat dihapus.');const id=z.string().uuid().parse(data.id);result=await db.from(data.table).delete().eq('id',id);}

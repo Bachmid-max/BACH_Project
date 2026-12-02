@@ -1,4 +1,5 @@
 # BACH Multi Services
+- [x] Tutup pendaftaran publik dan batasi login serta hak admin hanya untuk akun pemilik yang sudah ada — pendaftaran langsung ditolak, pengunjung dialihkan, akses serta penyimpanan pemilik diuji
 - [x] Tambahkan diskon persen per kategori layanan; penyimpanan admin, harga pelanggan, dan tampilan HP diuji dengan diskon 20% lalu dikembalikan
 - [x] Tambahkan pengeditan teks pembuka dan bagian utama website melalui dashboard admin — perubahan judul diuji tampil di beranda lalu dikembalikan
 - [x] Perbaiki konfigurasi SSR dan autentikasi Netlify tanpa mengubah desain atau data
