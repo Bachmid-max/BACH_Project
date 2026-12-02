@@ -36,3 +36,4 @@ use the editor.
 - Resolve missing server connection settings from build-time public settings before SSR and auth middleware; Netlify functions do not inherit Vite environment variables, and privileged keys must never be used as public configuration.
 - Use the existing Nitro integration with the Netlify preset in Netlify CI; preserve the Lovable target and avoid SPA redirects that bypass SSR and server functions.
 - Service detail pages live at /layanan/$slug (src/routes/layanan_.$slug.tsx) and read services.slug + services.items (jsonb list of name/description/price_min/price_max, null prices render "Hubungi Kami"); why: admin edits sub-services and price ranges without code changes.
+- Bundle brand images locally (not lovable-assets CDN pointers): the site is also hosted on Netlify, where /__l5e asset URLs 404.

@@ -7,7 +7,8 @@ import { contentOptions } from '@/lib/content.functions';
 import { rupiah, whatsappLink } from '@/lib/business';
 import type { ServiceItem } from '@/lib/business';
 import type { Database } from '@/integrations/supabase/types';
-import logo from '@/assets/bach_logo.png.asset.json';
+import logoSrc from '@/assets/bach_logo.png';
+const logo={url:logoSrc};
 
 export const navItems = [
  { label: 'Beranda', to: '/' },
