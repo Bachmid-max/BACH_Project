@@ -45,6 +45,7 @@ export type Database = {
       services: {
         Row: {
           description: string
+          discount_percent: number
           icon: string
           id: string
           items: NonNullable<Json>
@@ -57,6 +58,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           description?: string
+          discount_percent?: number
           icon?: string
           id?: string
           items?: NonNullable<Json>
@@ -68,6 +70,7 @@ export type Database = {
         }
         Update: {
           description?: string
+          discount_percent?: number
           icon?: string
           id?: string
           items?: NonNullable<Json>

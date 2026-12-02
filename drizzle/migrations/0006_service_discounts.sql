@@ -1,0 +1,1 @@
+ALTER TABLE public.services ADD COLUMN discount_percent integer NOT NULL DEFAULT 0 CONSTRAINT services_discount_percent_range CHECK (discount_percent BETWEEN 0 AND 100);

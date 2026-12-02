@@ -4,7 +4,7 @@ import { ArrowLeft, MessageCircle, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Site, PageHeading, ContactBand, serviceIcons } from '@/components/bach/site';
 import { contentOptions } from '@/lib/content.functions';
-import { pageHead, priceRange, whatsappLink } from '@/lib/business';
+import { pageHead, priceRange, discountedRange, whatsappLink } from '@/lib/business';
 
 export const Route = createFileRoute('/layanan_/$slug')({
  loader: async ({ context, params }) => {
@@ -33,7 +33,7 @@ function Page() {
    <div className="detail-list">{service.items.map(item => { const price = priceRange(item); return <article className="detail-item" key={item.name}>
     <div><h3>{item.name}</h3>{item.description && <p>{item.description}</p>}</div>
     <Check size={18} className="text-primary" />
-    <div className="detail-foot"><span className={`detail-price${price === 'Hubungi Kami' ? ' muted' : ''}`}>{price}</span><Button asChild size="sm"><a href={whatsappLink(data.settings.whatsapp, `${service.name} – ${item.name}`)} target="_blank" rel="noopener noreferrer"><MessageCircle />Tanya / Pesan</a></Button></div>
+    <div className="detail-foot"><div className="min-w-0">{service.discount_percent > 0 && (item.price_min !== null && item.price_min > 0 || item.price_max !== null && item.price_max > 0) && <div className="flex flex-wrap items-center gap-2 mb-2"><del className="text-muted-foreground text-xs">{price}</del><span className="text-primary text-xs font-semibold">Diskon {service.discount_percent}%</span></div>}<span className={`detail-price${price === 'Hubungi Kami' ? ' muted' : ''}`}>{discountedRange(item, service.discount_percent)}</span></div><Button asChild size="sm"><a href={whatsappLink(data.settings.whatsapp, `${service.name} – ${item.name}`)} target="_blank" rel="noopener noreferrer"><MessageCircle />Tanya / Pesan</a></Button></div>
    </article>; })}</div>}
    <p className="detail-quip">“Kami tidak pernah meragukan pelanggan, meski permintaannya aneh-aneh.” Kebutuhan Anda tidak ada di daftar? Tanyakan saja lewat WhatsApp.</p>
   </section>

@@ -29,6 +29,7 @@ const tabs = [
 type Field = { key: string; label: string; type?: 'textarea' | 'number' | 'select'; options?: string[]; section?: string };
 const fields: Record<Tab, Field[]> = {
  services: [
+   { key: 'discount_percent', label: 'Diskon kategori & seluruh rincian (%)', type: 'number' },
   { key: 'name', label: 'Nama layanan' }, { key: 'slug', label: 'Alamat halaman rincian (huruf kecil & tanda hubung, mis. service-hp)' }, { key: 'description', label: 'Deskripsi', type: 'textarea' }, { key: 'price', label: 'Harga (Rupiah)', type: 'number' }, { key: 'tasks', label: 'Daftar pekerjaan (satu per baris)', type: 'textarea' }, { key: 'icon', label: 'Ikon', type: 'select', options: ['laptop', 'phone', 'excel', 'academic', 'web'] }, { key: 'position', label: 'Urutan', type: 'number' },
  ],
  portfolio: [
@@ -156,7 +157,7 @@ function Admin() {
        const required = !['image_url', 'detail'].includes(field.key);
        return <Fragment key={field.key}>
         {field.section && field.section !== fields[tab][index - 1]?.section && <h3 className="admin-form-section">{field.section}</h3>}
-        <label>{field.label}{field.type === 'textarea' ? <textarea className="field" name={field.key} defaultValue={defaultValue} required={required} /> : field.type === 'select' ? <select className="field" name={field.key} defaultValue={defaultValue}>{field.options?.map(option => <option key={option}>{option}</option>)}</select> : <input className="field" name={field.key} type={field.type ?? 'text'} defaultValue={defaultValue} required={required} min={field.key === 'price' ? 0 : undefined} step={field.type === 'number' ? 1 : undefined} />}</label>
+         <label>{field.label}{field.type === 'textarea' ? <textarea className="field" name={field.key} defaultValue={defaultValue} required={required} /> : field.type === 'select' ? <select className="field" name={field.key} defaultValue={defaultValue}>{field.options?.map(option => <option key={option}>{option}</option>)}</select> : <input className="field" name={field.key} type={field.type ?? 'text'} defaultValue={defaultValue} required={required} min={['price', 'discount_percent'].includes(field.key) ? 0 : undefined} max={field.key === 'discount_percent' ? 100 : undefined} step={field.type === 'number' ? 1 : undefined} />}</label>
        </Fragment>;
       })}
       {tab === 'services' && <ItemsEditor initial={Array.isArray(editing?.['items']) ? editing['items'] as ServiceItem[] : []} />}

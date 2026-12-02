@@ -1,4 +1,5 @@
 # BACH Multi Services
+- [x] Tambahkan diskon persen per kategori layanan; penyimpanan admin, harga pelanggan, dan tampilan HP diuji dengan diskon 20% lalu dikembalikan
 - [x] Tambahkan pengeditan teks pembuka dan bagian utama website melalui dashboard admin — perubahan judul diuji tampil di beranda lalu dikembalikan
 - [x] Perbaiki konfigurasi SSR dan autentikasi Netlify tanpa mengubah desain atau data
 - [x] Verifikasi halaman pelanggan, pengujian otomatis, dan hasil pemeriksaan build

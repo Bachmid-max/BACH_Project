@@ -4,7 +4,7 @@ import { useState, type ReactNode } from 'react';
 import { ArrowUpRight, Menu, X, MessageCircle, MapPin, Laptop, Smartphone, ChartNoAxesCombined, GraduationCap, CodeXml, ArrowRight, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { contentOptions } from '@/lib/content.functions';
-import { rupiah, whatsappLink } from '@/lib/business';
+import { rupiah, discountedPrice, whatsappLink } from '@/lib/business';
 import type { ServiceItem } from '@/lib/business';
 import type { Database } from '@/integrations/supabase/types';
 import logoSrc from '@/assets/bach_logo.png';
@@ -60,7 +60,7 @@ export function ServiceCard({ service, full = false }: { service: Service; full?
   <h3><Link to="/layanan/$slug" params={{ slug: service.slug }} className="service-card-link">{service.name}</Link></h3>
   <p>{service.description}</p>
   {full && <ul>{service.tasks.map(task => <li key={task}><Check size={15} />{task}</li>)}</ul>}
-  <div className="service-price"><span>{data.settings.copy.service_price_label}</span><strong>{rupiah(service.price)}</strong></div>
+  <div className="service-price"><span>{data.settings.copy.service_price_label}</span>{service.discount_percent > 0 && service.price > 0 && <div className="flex flex-wrap items-center gap-2"><del className="text-muted-foreground text-xs">{rupiah(service.price)}</del><span className="text-primary text-xs font-semibold">Diskon {service.discount_percent}%</span></div>}<strong>{rupiah(discountedPrice(service.price, service.discount_percent))}</strong></div>
   <Button asChild variant="ghost" className="w-full service-detail-btn"><Link to="/layanan/$slug" params={{ slug: service.slug }}>Lihat rincian & harga<ArrowRight /></Link></Button>
   <Button asChild variant="outline" className="w-full"><a href={whatsappLink(data.settings.whatsapp, service.name)} target="_blank" rel="noopener noreferrer">{data.settings.copy.service_consultation_button}<ArrowRight /></a></Button>
  </article>;

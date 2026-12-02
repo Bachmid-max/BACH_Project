@@ -5,6 +5,13 @@ export function whatsappLink(phone: string, service = 'layanan BACH Multi Servic
  return `https://wa.me/${digits}?text=${encodeURIComponent(`Halo BACH Multi Services, saya ingin konsultasi tentang ${service}.${message ? `\n${message}` : ''}`)}`;
 }
 export const priceSchema = z.coerce.number().int().min(0).max(Number.MAX_SAFE_INTEGER);
+export const discountSchema = z.coerce.number().int().min(0).max(100).default(0);
+export function discountedPrice(price: number, percent: number) {
+ return Math.round(price * (100 - discountSchema.parse(percent)) / 100);
+}
+export function discountedRange(item: Pick<ServiceItem, 'price_min' | 'price_max'>, percent: number) {
+ return priceRange({ price_min: item.price_min === null ? null : discountedPrice(item.price_min, percent), price_max: item.price_max === null ? null : discountedPrice(item.price_max, percent) });
+}
 const shortCopy = z.string().trim().min(1).max(200);
 const longCopy = z.string().trim().min(1).max(5000);
 export const siteCopySchema = z.object({
