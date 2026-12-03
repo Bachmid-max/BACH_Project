@@ -37,8 +37,8 @@ function Home() {
    <div className="section-header"><div><span className="eyebrow">{copy.services_eyebrow}</span><h2>{copy.services_title}</h2><p>{copy.services_description}</p></div><Link to="/layanan">{copy.services_link_label}<ArrowRight size={15} /></Link></div>
    <div className="service-grid">{data.services.map(service => <ServiceCard key={service.id} service={service} />)}</div>
   </section>
-  <section className="section benefits"><div className="container">
-   <span className="eyebrow">{copy.benefits_eyebrow}</span><h2>{copy.benefits_title}<br />{copy.benefits_title_second}</h2>
+   <section className="section benefits"><div className="container benefits-layout">
+    <div className="benefits-heading"><span className="eyebrow">{copy.benefits_eyebrow}</span><h2>{copy.benefits_title}<br />{copy.benefits_title_second}</h2></div>
    <div className="benefit-grid">
     <div><ShieldCheck /><h3>{copy.benefit_1_title}</h3><p>{copy.benefit_1_description}</p></div>
     <div><Handshake /><h3>{copy.benefit_2_title}</h3><p>{copy.benefit_2_description}</p></div>

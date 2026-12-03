@@ -1,4 +1,5 @@
 # BACH Multi Services
+- [x] Redesign corporate putih, donker, kuning seluruh halaman publik, login dan dashboard; 41 tes lulus, halaman desktop/tablet/HP, penyimpanan layanan pemilik dan logout berhasil diperiksa, build OK.
 - [x] Tambahkan sitemap domain resmi: XML valid, 11 halaman publik termasuk rincian layanan, HTTP 200 tanpa login dalam pemeriksaan proyek; 6 tes lulus.
 - [ ] Verifikasi https://bachmultiservices.my.id/sitemap.xml setelah Netlify menerapkan perubahan — penerapan domain resmi berada di luar akses agen; sitemap belum tersedia pada situs yang sedang tayang.
 - [x] Tutup pendaftaran publik dan batasi login serta hak admin hanya untuk akun pemilik yang sudah ada — pendaftaran langsung ditolak, pengunjung dialihkan, akses serta penyimpanan pemilik diuji

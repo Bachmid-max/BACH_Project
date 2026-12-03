@@ -30,11 +30,11 @@ export function Site({ children }: { children: ReactNode }) {
   <header className="site-header">
    <div className="container header-inner">
     <Link to="/" aria-label="BACH Multi Services Beranda"><Brand /></Link>
-    <nav className="desktop-nav">{navItems.map(item => <Link key={item.to} to={item.to} activeProps={{ className: 'active' }} activeOptions={{ exact: true }}>{item.label}</Link>)}</nav>
+     <nav className="desktop-nav" aria-label="Navigasi utama">{navItems.map(item => <Link key={item.to} to={item.to} activeProps={{ className: 'active' }} activeOptions={{ exact: true }}>{item.label}</Link>)}</nav>
     <Button asChild className="header-contact"><a href={whatsappLink(data.settings.whatsapp)} target="_blank" rel="noopener noreferrer"><MessageCircle />Hubungi Kami<ArrowUpRight /></a></Button>
-    <Button variant="ghost" size="icon" className="mobile-menu" aria-label={open ? 'Tutup menu' : 'Buka menu'} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
+     <Button variant="ghost" size="icon" className="mobile-menu" aria-label={open ? 'Tutup menu' : 'Buka menu'} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
    </div>
-   {open && <nav className="mobile-nav">{navItems.map(item => <Link key={item.to} to={item.to} onClick={() => setOpen(false)}>{item.label}</Link>)}</nav>}
+    {open && <nav className="mobile-nav" id="mobile-navigation" aria-label="Navigasi utama HP">{navItems.map(item => <Link key={item.to} to={item.to} onClick={() => setOpen(false)}>{item.label}</Link>)}</nav>}
   </header>
   <main>{children}</main>
   <footer>

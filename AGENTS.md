@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
+- Keep the corporate redesign in shared semantic CSS tokens and presentation markup; public pages, auth and administration share these styles without changing data or authentication logic.
 - Maintain the sitemap with required per-route staticData.sitemap decisions and a root XML server handler; derive static paths from the router and paginate public service slugs without privileged credentials or generated lastmod dates so it tracks available public pages.
 - Store category discounts separately from base prices and use shared pricing helpers for category and detail displays; this preserves original prices when discounts are removed.
 - Public content uses a shared query backed by a server publishable client; periodic refresh keeps customer content current without browser persistence.

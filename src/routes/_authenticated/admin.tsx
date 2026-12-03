@@ -2,7 +2,7 @@ import { createFileRoute, Link, redirect, useNavigate } from '@tanstack/react-ro
 import { useServerFn } from '@tanstack/react-start';
 import { useSuspenseQuery, useQueryClient, queryOptions } from '@tanstack/react-query';
 import { Fragment, useState } from 'react';
-import { Plus, Pencil, Trash2, Save, LogOut, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { Plus, Pencil, Trash2, Save, LogOut, ArrowUpRight, ShieldCheck, BriefcaseBusiness, Images, Quote, Type, Settings } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -21,11 +21,11 @@ export const Route = createFileRoute('/_authenticated/admin')({
 
 type Tab = 'services' | 'portfolio' | 'testimonials' | 'site_copy' | 'site_settings';
 const tabs = [
- { id: 'services', label: 'Layanan & Harga' },
- { id: 'portfolio', label: 'Portofolio' },
- { id: 'testimonials', label: 'Testimoni' },
- { id: 'site_copy', label: 'Teks Website' },
- { id: 'site_settings', label: 'Informasi Website' },
+ { id: 'services', label: 'Layanan & Harga', icon: BriefcaseBusiness },
+ { id: 'portfolio', label: 'Portofolio', icon: Images },
+ { id: 'testimonials', label: 'Testimoni', icon: Quote },
+ { id: 'site_copy', label: 'Teks Website', icon: Type },
+ { id: 'site_settings', label: 'Informasi Website', icon: Settings },
 ] as const;
 type Field = { key: string; label: string; type?: 'textarea' | 'number' | 'select'; options?: string[]; section?: string };
 const fields: Record<Tab, Field[]> = {
@@ -119,11 +119,12 @@ function Admin() {
 
  return <>
   <header className="admin-header"><div className="container"><Link to="/"><Brand /></Link><div className="admin-actions"><Button asChild variant="outline" size="sm"><Link to="/">Website<ArrowUpRight /></Link></Button><Button variant="ghost" size="sm" onClick={signout}><LogOut />Keluar</Button></div></div></header>
-  <main className="container">
+  <main className="container admin-main">
    <div className="page-heading"><span className="eyebrow">PENGELOLAAN WEBSITE</span><h1>Dashboard Admin</h1></div>
    {!allowed ? <div className="empty-state"><ShieldCheck size={40} /><h3>Akun ini bukan admin</h3><p>Masuk menggunakan akun pemilik yang sudah dikonfirmasi untuk mengelola website.</p><Button onClick={signout}>Keluar & Ganti Akun</Button></div> : <>
-    <div className="admin-tabs">{tabs.map(item => <Button key={item.id} variant={tab === item.id ? 'default' : 'outline'} onClick={() => { setTab(item.id); setEditing(null); setDeleteId(null); }}>{item.label}</Button>)}</div>
-    <div className="admin-layout">
+    <div className="admin-workspace">
+    <nav className="admin-tabs" aria-label="Pengelolaan website">{tabs.map(item => <Button key={item.id} variant="ghost" data-active={tab === item.id} aria-pressed={tab === item.id} onClick={() => { setTab(item.id); setEditing(null); setDeleteId(null); }}><item.icon />{item.label}</Button>)}</nav>
+    <div className={`admin-layout${isSettingsTab(tab) ? ' settings-layout' : !editing ? ' no-editor' : ''}`}>
      <div>
       {!isSettingsTab(tab) && <Button onClick={() => { setEditing({ position: rows.length + 1, icon: 'laptop' }); setDeleteId(null); }}><Plus />Tambah {tab === 'services' ? 'Layanan' : tab === 'portfolio' ? 'Portofolio' : 'Testimoni'}</Button>}
       <div className="admin-list">
@@ -131,8 +132,6 @@ function Admin() {
        {rows.map(row => <div className="admin-row" key={row.id}><div><strong>{'title' in row ? row.title : row.name}</strong>{'price' in row && <small>{rupiah(row.price)}</small>}</div><div className="admin-actions"><Button variant="ghost" size="icon" aria-label={`Edit ${'title' in row ? row.title : row.name}`} onClick={() => { setEditing({ ...row }); setDeleteId(null); }}><Pencil /></Button><Button variant="ghost" size="icon" aria-label={`Hapus ${'title' in row ? row.title : row.name}`} onClick={() => setDeleteId(row.id)}><Trash2 /></Button></div></div>)}
       </div>
       {deleteId && <div className="admin-editor mt-6"><h3>Hapus data ini?</h3><p className="text-muted-foreground">Data yang dihapus tidak dapat dipulihkan.</p><div className="admin-actions"><Button variant="destructive" disabled={busy} onClick={() => remove(deleteId)}>Ya, Hapus</Button><Button variant="outline" onClick={() => setDeleteId(null)}>Batal</Button></div></div>}
-      {tab === 'site_copy' && <p className="text-muted-foreground leading-8">Ubah kata-kata pada pembuka dan bagian utama website. Perubahan tampil di halaman pelanggan setelah disimpan.</p>}
-      {tab === 'site_settings' && <p className="text-muted-foreground leading-8">Perubahan informasi website akan ditampilkan pada halaman pelanggan setelah disimpan.</p>}
      </div>
      {(editing || isSettingsTab(tab)) && <form key={`${tab}-${String(editing?.['id'] ?? 'new')}`} className="admin-editor form-stack" onSubmit={async event => {
       event.preventDefault();
@@ -164,6 +163,7 @@ function Admin() {
       {tab === 'services' && <ItemsEditor initial={Array.isArray(editing?.['items']) ? editing['items'] as ServiceItem[] : []} />}
       <Button disabled={busy} type="submit"><Save />{busy ? 'Menyimpan…' : 'Simpan Perubahan'}</Button>
      </form>}
+    </div>
     </div>
    </>}
   </main>
